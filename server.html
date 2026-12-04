@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VelvetView — Server Setup</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08080c;color:#f6f5fb;font:15px/1.6 system-ui,Arial;padding:24px}
+main{max-width:850px;margin:auto}.card{background:#15151d;border:1px solid #343443;border-radius:18px;padding:22px;margin:16px 0}
+h1{margin:0 0 8px}h2{margin-top:0;color:#c7a4ff}.muted{color:#aaa4b7}.links a{display:inline-block;margin:8px 10px 0 0;padding:10px 16px;border-radius:24px;background:#292536;color:white;text-decoration:none}
+code,pre{background:#0b0b11;border:1px solid #333;padding:3px 6px;border-radius:6px}pre{padding:14px;overflow:auto;white-space:pre-wrap}
+.warn{border-color:#6b5727;background:#28251a;color:#f6dfa0}
+</style></head><body><main>
+<h1>VelvetView — Server Setup</h1><p class="muted">Setup guide and local status page for your three-file website package.</p>
+<div class="card"><h2>Files</h2><div class="links"><a href="website.html">Open Website</a><a href="admin.html">Open Admin Panel</a></div><p class="muted">Keep all three HTML files in the same folder and serve that folder from one web origin.</p></div>
+<div class="card warn"><h2>Important: this is not a backend server</h2><p>This HTML page cannot run a server process. Your supplied VelvetView source uses browser IndexedDB for video storage. That means uploads stay in the browser/device that uploaded them. Visitors on other devices will not automatically receive those videos, and a browser-only password is not secure.</p></div>
+<div class="card"><h2>Run locally</h2><p>For a quick test, put the three files in one folder and open them through a local static web server (recommended), rather than relying on separate file:// tabs. For example, if Python is installed:</p><pre>python -m http.server 8000</pre><p>Then visit <code>http://localhost:8000/website.html</code> and <code>http://localhost:8000/admin.html</code>.</p></div>
+<div class="card"><h2>For a real public website</h2><ol><li>Host the public page on your domain using HTTPS.</li><li>Connect admin login to server-side authentication.</li><li>Upload video files to server storage or object storage.</li><li>Save video metadata in a database and expose a secure API.</li><li>Have website.html fetch published videos from that API.</li><li>Keep admin endpoints protected; never store admin passwords in HTML.</li></ol><p class="muted">The current three-file split is a front-end demo and does not create this production backend.</p></div>
+<footer class="muted">VelvetView · Server setup notes</footer></main></body></html>
