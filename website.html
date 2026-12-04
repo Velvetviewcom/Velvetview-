@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">\n<meta name="description" content="VelvetView — discover entertainment, education, travel, gaming, pets, food and more.">
+<title>VelvetView — Video Community</title>
+<style>
+:root{--bg:#08080c;--panel:#14141b;--panel2:#1d1d27;--line:#292936;--muted:#a1a1b2;--text:#f6f5fb;--purple:#a66cff;--lime:#c8ff55;--pink:#ff5ca8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:inherit}a{color:inherit}.hidden{display:none!important}
+header{position:sticky;top:0;z-index:20;background:#09090df2;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{height:76px;display:flex;align-items:center;gap:20px;padding:0 clamp(14px,4vw,48px);max-width:1500px;margin:auto}
+.brand{font-weight:900;font-size:26px;letter-spacing:-1.2px;white-space:nowrap}.brand b{color:var(--purple)}
+.search{flex:1;max-width:560px;margin-left:auto;position:relative}.search input{width:100%;background:#171720;border:1px solid var(--line);border-radius:30px;padding:13px 18px 13px 44px;color:white;outline:none}.search:before{content:"⌕";position:absolute;left:17px;top:5px;font-size:27px;color:var(--muted)}
+.btn{border-radius:28px;padding:11px 18px;background:var(--panel2);border:1px solid var(--line);font-weight:700}.btn.primary{background:linear-gradient(110deg,#8c55ff,#bd68ed);color:white;border:0}.btn.lime{background:var(--lime);color:#10120a}.iconbtn{background:transparent;font-size:23px;color:var(--muted)}
+.wrap{max-width:1450px;margin:auto;padding:24px clamp(14px,4vw,42px) 110px}
+.promo{display:flex;align-items:center;gap:18px;padding:22px 26px;border:1px solid #45452c;border-radius:24px;background:linear-gradient(110deg,#202719,#171421);margin:12px 0 36px}.spark{width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:var(--lime);color:#10120a;font-size:27px;flex:none}.promo strong{font-size:20px}.promo p{margin:4px 0 0;color:var(--muted)}
+.heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 0 18px}.heading h1{font-size:30px;margin:0;letter-spacing:-.8px}.muted{color:var(--muted)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.filters select{background:var(--panel);color:white;border:1px solid var(--line);border-radius:28px;padding:12px 16px;max-width:100%}
+.chips{display:flex;gap:10px;overflow:auto;padding:2px 0 16px;scrollbar-width:thin}.chip{white-space:nowrap;border-radius:28px;background:#1b1b23;border:1px solid #2b2b35;padding:11px 20px;color:#ddd;font-weight:650}.chip.active{background:#f4f3f7;color:#111;border-color:#f4f3f7}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px}.video-card{min-width:0;cursor:pointer}.thumb{position:relative;aspect-ratio:16/9;border-radius:17px;overflow:hidden;background:linear-gradient(135deg,#282238,#17212a);border:1px solid #292936}.thumb video,.thumb img{width:100%;height:100%;object-fit:cover}.thumb .placeholder{height:100%;display:grid;place-items:center;font-size:42px;color:#b9a2ff;background:radial-gradient(circle at 70% 20%,#4b326b,#171722 60%)}.duration{position:absolute;right:8px;bottom:8px;background:#09090de8;border-radius:7px;padding:3px 7px;font-size:12px;font-weight:750}.card-title{font-weight:750;font-size:16px;line-height:1.35;margin:10px 4px 5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.meta{color:var(--muted);font-size:13px;margin:0 4px}.empty{padding:50px 15px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px}
+footer{border-top:1px solid var(--line);padding:28px clamp(14px,4vw,42px);color:var(--muted);font-size:13px}.footinner{max-width:1450px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.bottom{display:none}
+.modal{position:fixed;inset:0;background:#000c;z-index:50;display:grid;place-items:center;padding:16px;overflow:auto}.dialog{width:min(760px,100%);max-height:94vh;overflow:auto;background:#15151d;border:1px solid #343443;border-radius:20px;padding:22px;box-shadow:0 20px 80px #0009}.dialog h2{margin:0 0 16px}.dialog video{width:100%;max-height:65vh;background:#000;border-radius:12px}.close{float:right;background:#282832;border-radius:50%;width:34px;height:34px;font-size:20px}.field{display:grid;gap:7px;margin:13px 0}.field label{font-weight:700;font-size:13px;color:#d5d2df}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border-radius:10px;border:1px solid #393947;background:#0e0e14;color:white;outline:none}.field small{color:var(--muted)}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.admin-tabs{display:flex;gap:8px;margin:12px 0 18px}.admin-tabs button{padding:9px 14px;border-radius:20px;background:#262631}.admin-tabs button.active{background:var(--purple)}
+.upload-list{display:grid;gap:8px}.upload-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;background:#20202a;border-radius:12px}.upload-item small{display:block;color:var(--muted)}
+.notice{background:#28251a;border:1px solid #5c5128;color:#f6dfa0;border-radius:12px;padding:12px;font-size:13px;margin:12px 0}
+.age{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 35%,#29203a,#07070a 65%);display:grid;place-items:center;padding:20px}.agebox{max-width:460px;text-align:center;background:#15151d;border:1px solid #3b3549;border-radius:24px;padding:34px 28px}.agebox .brand{font-size:30px}.agebox h1{font-size:28px}.agebox p{color:var(--muted)}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.top{height:64px;gap:10px}.brand{font-size:22px}.search{max-width:none}.top .desktop{display:none}.wrap{padding-top:14px}.promo{padding:17px;border-radius:18px}.promo strong{font-size:17px}.heading h1{font-size:25px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 11px}.thumb{border-radius:13px}.card-title{font-size:14px}.meta{font-size:12px}.bottom{display:flex;position:fixed;z-index:25;bottom:0;left:0;right:0;background:#09090df5;border-top:1px solid var(--line);justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom))}.bottom button{background:transparent;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center}.bottom span{font-size:21px}.bottom button.active{color:#c5a1ff}}
+@media(max-width:390px){.grid{gap:14px 8px}.brand{font-size:19px}.top{padding:0 10px}.search input{padding:10px 12px 10px 36px}.promo p{font-size:13px}}
+
+.ad-slot{background:#111119;border:1px dashed #484354;border-radius:14px;min-height:90px;
+ display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;
+ color:#aaa4b7;position:relative;margin:18px 0;overflow:hidden}
+.ad-slot:before{content:"SPONSORED";position:absolute;top:6px;left:10px;font-size:9px;letter-spacing:1.4px;color:#8d8799}
+.ad-slot .ad-copy{font-size:13px}.ad-slot strong{display:block;color:#ddd;margin-bottom:3px}
+.ad-banner{min-height:110px}.ad-feed{min-height:125px;grid-column:1/-1}
+.ad-mobile{display:none}
+@media(max-width:760px){.ad-slot{min-height:82px;margin:14px 0}.ad-banner{min-height:96px}.ad-feed{min-height:100px}.ad-mobile{display:flex;position:sticky;bottom:65px;z-index:15;margin:8px 0}}
+
+
+/* Premium visual refinement */
+:root{--bg:#07070b;--panel:#12121a;--panel2:#1b1b26;--line:#292938;--purple:#a979ff;--lime:#d6ff72}
+body{background:radial-gradient(ellipse at 50% -18%,#241832 0,transparent 42%),var(--bg);letter-spacing:.05px}
+header{background:rgba(8,8,13,.88);backdrop-filter:blur(22px);box-shadow:0 8px 30px #0004}
+.top{height:78px}
+.brand{letter-spacing:-1.4px;text-shadow:0 0 28px #a979ff30}
+.search input{background:#14141e;border-color:#343447;transition:.2s}
+.search input:focus{border-color:#9866e8;box-shadow:0 0 0 3px #9866e826}
+.btn{transition:transform .18s,background .18s,border-color .18s}
+.btn:hover,.chip:hover{transform:translateY(-1px);border-color:#8b67bd}
+.btn.primary{box-shadow:0 8px 24px #9b63ff35}
+.promo{background:linear-gradient(115deg,#1c251c,#20172b 72%,#171521);border-color:#48405b;box-shadow:0 18px 45px #0003}
+.spark{box-shadow:0 0 30px #d6ff7240}
+.heading{margin-top:32px}
+.heading h1{letter-spacing:-1.1px}
+.chip{transition:.18s;border-color:#30303d}
+.chip.active{box-shadow:0 5px 18px #fff2}
+.video-card{transition:transform .2s}
+.video-card:hover{transform:translateY(-4px)}
+.thumb{box-shadow:0 12px 28px #0005;border-color:#333344;transition:border-color .2s,box-shadow .2s}
+.video-card:hover .thumb{border-color:#8060ad;box-shadow:0 15px 34px #0008}
+.card-title{letter-spacing:-.15px}
+.ad-slot{background:linear-gradient(135deg,#11111a,#17131e);border:1px dashed #514365;box-shadow:inset 0 0 35px #9e70ff08}
+.dialog{background:linear-gradient(145deg,#191922,#111118);border-color:#40394d;box-shadow:0 25px 90px #000b}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#9b70e8;box-shadow:0 0 0 3px #9b70e820}
+footer{background:#09090e}
+@media(max-width:760px){.top{height:66px}.promo{box-shadow:none}.video-card:hover{transform:none}.bottom{background:rgba(8,8,13,.94);backdrop-filter:blur(16px)}}
+
+</style>
+
+<!-- GOOGLE ADSENSE SETUP
+  1) Replace ca-pub-REPLACE_WITH_YOUR_PUBLISHER_ID with your real AdSense publisher ID.
+  2) For Auto ads, enable Auto ads for this site in your AdSense account.
+  3) For manual ad units, replace each data-ad-slot value with the slot ID generated by AdSense.
+  4) Ads will not serve until Google approves your domain/site. Never click your own ads.
+  5) Do not place ads over/next to video controls or where accidental clicks can happen.
+-->
+<script async
+  src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-REPLACE_WITH_YOUR_PUBLISHER_ID"
+  crossorigin="anonymous"></script>
+
+</head>
+<body>
+<header><div class="top">
+ 
+ <div class="brand">Velvet<b>View</b></div>
+ <div class="search"><input id="searchInput" placeholder="Search videos, categories, creators..." aria-label="Search"></div>
+ 
+ <button class="iconbtn" id="loginBtn" title="Sign in">♙</button>
+</div></header>
+<main class="wrap">
+ <section class="promo"><div class="spark">✦</div><div><strong>Welcome to VelvetView</strong><p>Discover entertaining, educational and inspiring videos from creators. New uploads appear after admin review.</p></div></section>
+
+ <div class="ad-slot ad-banner" aria-label="Advertisement">
+  <div class="ad-copy"><strong>Advertisement</strong>AdSense banner placement — add your approved ad unit ID</div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-REPLACE_WITH_YOUR_PUBLISHER_ID" data-ad-slot="REPLACE_WITH_BANNER_SLOT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+ </div>
+ <div class="heading"><h1 id="sectionTitle">Trending now</h1><span class="muted" id="count">0 videos</span></div>
+ <div class="filters">
+  <select id="sort"><option value="trending">Trending</option><option value="newest">Newest</option><option value="views">Most viewed</option><option value="rated">Top rated</option><option value="longest">Longest</option></select>
+  <select id="length"><option value="all">Any length</option><option value="short">Under 10 min</option><option value="medium">10–20 min</option><option value="long">20+ min</option></select>
+  <select id="creatorFilter"><option value="all">All creators</option></select>
+ </div>
+ <div class="chips" id="categories"></div>
+ <section class="grid" id="videoGrid"></section>
+ <div class="empty hidden" id="empty">No videos here yet. New videos will appear here when published by the administrator.</div>
+</main>
+<footer><div class="footinner"><div><b>VelvetView</b><p>General video community · Respect creators and copyright</p></div><div>Safety · Report content · Privacy · Terms · Contact</div><div>© <span id="year"></span> VelvetView</div></div></footer>
+
+<div class="ad-slot ad-mobile" aria-label="Advertisement">
+ <div class="ad-copy"><strong>Advertisement</strong>Mobile AdSense placement — configure a valid ad unit ID</div>
+ <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-REPLACE_WITH_YOUR_PUBLISHER_ID" data-ad-slot="REPLACE_WITH_MOBILE_SLOT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<nav class="bottom"><button class="active" data-nav="home"><span>⌂</span>Home</button><button data-nav="categories"><span>▦</span>Categories</button><button data-nav="account"><span>♙</span>Account</button></nav>
+
+<div class="modal hidden" id="playerModal"><div class="dialog"><button class="close" data-close="playerModal">×</button><h2 id="playerTitle">Video</h2><video id="mainPlayer" controls playsinline></video><p class="muted" id="playerMeta"></p><p id="playerDescription"></p></div></div>
+<div class="modal hidden" id="loginModal"><div class="dialog"><button class="close" data-close="loginModal">×</button><h2>Member sign in</h2><p class="muted">Member accounts require secure server-side authentication.</p><button class="btn primary" data-close="loginModal">Okay</button></div></div>
+<script>
+const CATEGORIES=['All','Entertainment','Comedy','Animals & Pets','Travel','Nature','Education','Technology','Gaming','Sports','Fitness','Food & Cooking','Music','Lifestyle','DIY & Crafts','News & Documentary','Other'];
+const DB_NAME='velvetview_demo',STORE='videos';let db,activeCategory='All',videos=[],currentUrl=null;
+const $=id=>document.getElementById(id);
+$('year').textContent=new Date().getFullYear();
+function openModal(id){$(id).classList.remove('hidden')}function closeModal(id){$(id).classList.add('hidden')}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
+function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function getAll(){return new Promise((resolve,reject)=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function duration(t){if(!Number.isFinite(t))return'--:--';let m=Math.floor(t/60),s=Math.floor(t%60);return `${m}:${String(s).padStart(2,'0')}`}
+function buildCategories(){ $('categories').innerHTML=CATEGORIES.map(c=>`<button class="chip ${c===activeCategory?'active':''}" data-cat="${c}">${c}</button>`).join('');document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{activeCategory=b.dataset.cat;buildCategories();render()})}
+function render(){let q=$('searchInput').value.toLowerCase(),sort=$('sort').value,len=$('length').value,creator=$('creatorFilter').value;
+let list=videos.filter(v=>(activeCategory==='All'||v.category===activeCategory)&&(!q||`${v.title} ${v.creator} ${v.category} ${v.description||''}`.toLowerCase().includes(q))&&(creator==='all'||v.creator===creator));
+list=list.filter(v=>{let d=v.duration||0;return len==='all'||(len==='short'&&d<600)||(len==='medium'&&d>=600&&d<1200)||(len==='long'&&d>=1200)});
+if(sort==='newest')list.sort((a,b)=>b.created-a.created);if(sort==='views')list.sort((a,b)=>(b.views||0)-(a.views||0));if(sort==='rated')list.sort((a,b)=>(b.rating||0)-(a.rating||0));if(sort==='longest')list.sort((a,b)=>(b.duration||0)-(a.duration||0));
+$('count').textContent=`${list.length} videos`;$('videoGrid').innerHTML='';$('empty').classList.toggle('hidden',list.length>0);
+for(const v of list){let card=document.createElement('article');card.className='video-card';let thumb=document.createElement('div');thumb.className='thumb';
+if(v.thumb){let img=document.createElement('img');img.src=v.thumb;img.alt='Video thumbnail';thumb.append(img)}else{let ph=document.createElement('div');ph.className='placeholder';ph.textContent='▶';thumb.append(ph)}
+let dur=document.createElement('span');dur.className='duration';dur.textContent=duration(v.duration);thumb.append(dur);
+let title=document.createElement('div');title.className='card-title';title.textContent=v.title;let meta=document.createElement('p');meta.className='meta';meta.textContent=`${v.creator||'Creator'} · ${v.category} · ${v.views||0} views`;
+card.append(thumb,title,meta);card.onclick=()=>play(v);$('videoGrid').append(card);
+if((list.indexOf(v)+1)%4===0 && list.indexOf(v)!==list.length-1){let ad=document.createElement('div');ad.className='ad-slot ad-feed';ad.innerHTML='<div class="ad-copy"><strong>Advertisement</strong>AdSense in-feed placement — configure a valid ad unit ID</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-REPLACE_WITH_YOUR_PUBLISHER_ID" data-ad-slot="REPLACE_WITH_INFEED_SLOT_ID" data-ad-format="fluid" data-ad-layout="in-article"></ins>';$('videoGrid').append(ad);initAdSenseSlots()}}
+let creators=[...new Set(videos.map(v=>v.creator).filter(Boolean))];$('creatorFilter').innerHTML='<option value="all">All creators</option>'+creators.map(c=>`<option>${escapeHtml(c)}</option>`).join('');
+}
+function initAdSenseSlots(){const units=[...document.querySelectorAll('.adsbygoogle')];for(const unit of units){const client=unit.getAttribute('data-ad-client')||'',slot=unit.getAttribute('data-ad-slot')||'';if(client.startsWith('ca-pub-')&&!client.includes('REPLACE_')&&slot&&!slot.includes('REPLACE_')){try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){console.warn(e)}}}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function play(v){if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=URL.createObjectURL(v.file);$('mainPlayer').src=currentUrl;$('playerTitle').textContent=v.title;$('playerMeta').textContent=`${v.creator||'Creator'} · ${v.category} · ${v.views||0} views`;$('playerDescription').textContent=v.description||'';v.views=(v.views||0)+1;saveViews(v);openModal('playerModal')}
+async function saveViews(v){let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(v);tx.oncomplete=()=>load()}
+async function load(){videos=await getAll();render()}
+$('searchInput').oninput=render;['sort','length','creatorFilter'].forEach(id=>$(id).onchange=render);
+document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.nav==='categories')$('categories').scrollIntoView({behavior:'smooth'});if(b.dataset.nav==='account')openModal('loginModal');if(b.dataset.nav==='home')window.scrollTo({top:0,behavior:'smooth'})});
+(async()=>{try{db=await openDB();buildCategories();await load();initAdSenseSlots()}catch(e){console.error(e);$('empty').textContent='Browser storage unavailable. Use a modern browser.';$('empty').classList.remove('hidden')}})();
+</script>
+</body></html>
