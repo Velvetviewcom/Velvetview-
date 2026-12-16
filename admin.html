@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#09090d"><title>VelvetView — Admin</title><style>
+<meta name="theme-color" content="#09090d"><title>VelvetView — Free Video Library Admin</title><style>
 :root{--bg:#08080c;--panel:#14141b;--panel2:#1d1d27;--line:#292936;--muted:#a1a1b2;--text:#f6f5fb;--purple:#a66cff;--lime:#c8ff55;--pink:#ff5ca8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:inherit}a{color:inherit}.hidden{display:none!important}
 header{position:sticky;top:0;z-index:20;background:#09090df2;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -66,17 +66,17 @@ body{padding:24px}.admin-wrap{max-width:900px;margin:auto}.admin-head{display:fl
 </style></head><body><main class="admin-wrap">
 <div class="admin-head"><div class="brand">Velvet<b>View</b> Admin</div><a class="btn" href="./index.html">Visit Website ↗</a></div>
 <div class="dialog" style="width:100%;max-height:none">
-<h2>Admin dashboard</h2>
+<h2>Free-to-use video library dashboard</h2>
 <div id="adminLogin"><p class="muted">Sign in to manage videos.</p><div class="field"><label>Admin password</label><input type="password" id="adminPassword" placeholder="Enter admin password"></div><button class="btn primary" id="adminSignIn">Sign in</button><p class="muted" style="font-size:12px">Demo password: <b>ChangeMe123!</b> Change ADMIN_PASSWORD in this file. This browser-only password is not secure for a public website.</p></div>
 <div id="adminPanel" class="hidden">
 <div class="admin-tabs"><button class="active" data-tab="uploadTab">Upload video</button><button data-tab="manageTab">Manage videos</button></div>
-<section id="uploadTab"><div class="notice">Demo mode: uploads are saved in this browser only. Use a real backend/storage service for a public multi-device website. Upload only content you have permission to publish.</div>
+<section id="uploadTab"><div class="notice">Uploads are saved in this browser only in this demo. Only publish videos you own or are authorized to distribute. Make sure each upload is genuinely free for others to reuse, and write any limits (for example attribution or non-commercial use) in the description.</div>
 <div class="field"><label>Video file(s) *</label><input type="file" id="videoFiles" accept="video/*" multiple><small>MP4, WebM and browser-supported formats.</small></div>
 <div class="field"><label>Video title *</label><input id="videoTitle" placeholder="Enter a title"></div>
 <div class="row"><div class="field"><label>Category</label><select id="videoCategory"></select></div><div class="field"><label>Creator name</label><input id="videoCreator" placeholder="Creator"></div></div>
 <div class="field"><label>Thumbnail (optional)</label><input type="file" id="thumbFile" accept="image/*"></div>
-<div class="field"><label>Description</label><textarea id="videoDescription" rows="3" placeholder="Short description"></textarea></div>
-<div class="field"><label><input type="checkbox" id="consentCheck" style="width:auto"> I own this video or have permission to publish it.</label></div>
+<div class="field"><label>Description and reuse terms</label><textarea id="videoDescription" rows="3" placeholder="Describe the video and state its reuse terms, e.g. free to use in monetized videos; attribution required/not required; edits allowed/not allowed."></textarea><small>Tell viewers clearly whether commercial use, editing and reposting are allowed, and whether credit is required.</small></div>
+<div class="field"><label><input type="checkbox" id="consentCheck" style="width:auto"> I own this video or have permission to distribute it, and I have the rights to offer it under the reuse terms written above.</label></div>
 <button class="btn primary" id="publishVideo">Publish video</button> <span class="muted" id="uploadStatus"></span></section>
 <section id="manageTab" class="hidden"><div class="notice">Videos listed here are stored in this browser's IndexedDB. The public page must be opened on the same origin/browser to see them.</div><div class="upload-list" id="manageList"></div></section>
 <button class="btn" id="adminLogout" style="margin-top:16px">Log out</button>
@@ -100,7 +100,7 @@ $('adminLogout').onclick=()=>{$('adminLogin').classList.remove('hidden');$('admi
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['uploadTab','manageTab'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));renderManage()});
 $('publishVideo').onclick=async()=>{let files=[...$('videoFiles').files];if(!files.length)return alert('Choose at least one video');if(!$('consentCheck').checked)return alert('Confirm publishing rights');let title=$('videoTitle').value.trim();if(!title)return alert('Enter a title');let thumbFile=$('thumbFile').files[0],thumb=thumbFile?await fileData(thumbFile):null;
 for(let i=0;i<files.length;i++){let f=files[i];if(!f.type.startsWith('video/'))continue;let dur=await getDuration(f);await put({title:files.length>1?`${title} ${i+1}`:title,category:$('videoCategory').value,creator:$('videoCreator').value.trim(),description:$('videoDescription').value.trim(),file:f,thumb,duration:dur,views:0,rating:0,created:Date.now()})}
-$('uploadStatus').textContent='Saved in this browser';$('videoFiles').value='';$('videoTitle').value='';$('thumbFile').value='';$('videoDescription').value='';$('consentCheck').checked=false;await load()};
+$('uploadStatus').textContent='Saved in this browser only — not yet shared to other devices';$('videoFiles').value='';$('videoTitle').value='';$('thumbFile').value='';$('videoDescription').value='';$('consentCheck').checked=false;await load()};
 $('videoCategory').innerHTML=CATEGORIES.map(c=>`<option>${c}</option>`).join('');
 (async()=>{db=await openDB();await load()})().catch(e=>alert('Storage unavailable: '+e.message));
 </script></body></html>

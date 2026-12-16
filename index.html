@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#09090d">\n<meta name="description" content="VelvetView — discover entertainment, education, travel, gaming, pets, food and more.">
-<title>VelvetView — Video Community</title>
+<meta name="theme-color" content="#09090d">\n<meta name="description" content="VelvetView — a free-to-use video library for creators. Download and reuse videos according to their stated usage terms.">
+<title>VelvetView — Free-to-Use Video Library</title>
 <style>
 :root{--bg:#08080c;--panel:#14141b;--panel2:#1d1d27;--line:#292936;--muted:#a1a1b2;--text:#f6f5fb;--purple:#a66cff;--lime:#c8ff55;--pink:#ff5ca8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:inherit}a{color:inherit}.hidden{display:none!important}
@@ -21,7 +21,7 @@ header{position:sticky;top:0;z-index:20;background:#09090df2;backdrop-filter:blu
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px}.video-card{min-width:0;cursor:pointer}.thumb{position:relative;aspect-ratio:16/9;border-radius:17px;overflow:hidden;background:linear-gradient(135deg,#282238,#17212a);border:1px solid #292936}.thumb video,.thumb img{width:100%;height:100%;object-fit:cover}.thumb .placeholder{height:100%;display:grid;place-items:center;font-size:42px;color:#b9a2ff;background:radial-gradient(circle at 70% 20%,#4b326b,#171722 60%)}.duration{position:absolute;right:8px;bottom:8px;background:#09090de8;border-radius:7px;padding:3px 7px;font-size:12px;font-weight:750}.card-title{font-weight:750;font-size:16px;line-height:1.35;margin:10px 4px 5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.meta{color:var(--muted);font-size:13px;margin:0 4px}.empty{padding:50px 15px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px}
 footer{border-top:1px solid var(--line);padding:28px clamp(14px,4vw,42px);color:var(--muted);font-size:13px}.footinner{max-width:1450px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .bottom{display:none}
-.modal{position:fixed;inset:0;background:#000c;z-index:50;display:grid;place-items:center;padding:16px;overflow:auto}.dialog{width:min(760px,100%);max-height:94vh;overflow:auto;background:#15151d;border:1px solid #343443;border-radius:20px;padding:22px;box-shadow:0 20px 80px #0009}.dialog h2{margin:0 0 16px}.dialog video{width:100%;max-height:65vh;background:#000;border-radius:12px}.close{float:right;background:#282832;border-radius:50%;width:34px;height:34px;font-size:20px}.field{display:grid;gap:7px;margin:13px 0}.field label{font-weight:700;font-size:13px;color:#d5d2df}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border-radius:10px;border:1px solid #393947;background:#0e0e14;color:white;outline:none}.field small{color:var(--muted)}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.admin-tabs{display:flex;gap:8px;margin:12px 0 18px}.admin-tabs button{padding:9px 14px;border-radius:20px;background:#262631}.admin-tabs button.active{background:var(--purple)}
+.modal{position:fixed;inset:0;background:#000c;z-index:50;display:grid;place-items:center;padding:16px;overflow:auto}.dialog{width:min(760px,100%);max-height:94vh;overflow:auto;background:#15151d;border:1px solid #343443;border-radius:20px;padding:22px;box-shadow:0 20px 80px #0009}.dialog h2{margin:0 0 16px}.dialog video{width:100%;max-height:65vh;background:#000;border-radius:12px}.download-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px}.close{float:right;background:#282832;border-radius:50%;width:34px;height:34px;font-size:20px}.field{display:grid;gap:7px;margin:13px 0}.field label{font-weight:700;font-size:13px;color:#d5d2df}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border-radius:10px;border:1px solid #393947;background:#0e0e14;color:white;outline:none}.field small{color:var(--muted)}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.admin-tabs{display:flex;gap:8px;margin:12px 0 18px}.admin-tabs button{padding:9px 14px;border-radius:20px;background:#262631}.admin-tabs button.active{background:var(--purple)}
 .upload-list{display:grid;gap:8px}.upload-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;background:#20202a;border-radius:12px}.upload-item small{display:block;color:var(--muted)}
 .notice{background:#28251a;border:1px solid #5c5128;color:#f6dfa0;border-radius:12px;padding:12px;font-size:13px;margin:12px 0}
 .age{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 35%,#29203a,#07070a 65%);display:grid;place-items:center;padding:20px}.agebox{max-width:460px;text-align:center;background:#15151d;border:1px solid #3b3549;border-radius:24px;padding:34px 28px}.agebox .brand{font-size:30px}.agebox h1{font-size:28px}.agebox p{color:var(--muted)}
@@ -89,7 +89,7 @@ footer{background:#09090e}
  <button class="iconbtn" id="loginBtn" title="Sign in">♙</button>
 </div></header>
 <main class="wrap">
- <section class="promo"><div class="spark">✦</div><div><strong>Welcome to VelvetView</strong><p>Discover entertaining, educational and inspiring videos from creators. New uploads appear after admin review.</p></div></section>
+ <section class="promo"><div class="spark">✦</div><div><strong>Welcome to VelvetView</strong><p>Free-to-use video library for creators. Download the videos and reuse them in your own content, subject to each video's usage notes.</p></div></section>
 
  <div class="ad-slot ad-banner" aria-label="Advertisement">
   <div class="ad-copy"><strong>Advertisement</strong>AdSense banner placement — add your approved ad unit ID</div>
@@ -103,9 +103,9 @@ footer{background:#09090e}
  </div>
  <div class="chips" id="categories"></div>
  <section class="grid" id="videoGrid"></section>
- <div class="empty hidden" id="empty">No videos here yet. New videos will appear here when published by the administrator.</div>
+ <div class="empty hidden" id="empty">No videos here yet. Free-to-use videos will appear here when published by the administrator.</div>
 </main>
-<footer><div class="footinner"><div><b>VelvetView</b><p>General video community · Respect creators and copyright</p></div><div>Safety · Report content · Privacy · Terms · Contact</div><div>© <span id="year"></span> VelvetView</div></div></footer>
+<footer><div class="footinner"><div><b>VelvetView</b><p>Copyright-free video resources · Download, reuse and create</p><small style="display:block;max-width:440px;margin-top:6px">Videos are intended for reuse in your own content. Please follow any usage notes shown with a video. Uploaders must only submit content they own or are authorized to share.</small></div><div>Free-use content · Usage rights · Privacy · Terms · Contact</div><div>© <span id="year"></span> VelvetView</div></div></footer>
 
 <div class="ad-slot ad-mobile" aria-label="Advertisement">
  <div class="ad-copy"><strong>Advertisement</strong>Mobile AdSense placement — configure a valid ad unit ID</div>
@@ -113,7 +113,7 @@ footer{background:#09090e}
 </div>
 <nav class="bottom"><button class="active" data-nav="home"><span>⌂</span>Home</button><button data-nav="categories"><span>▦</span>Categories</button><button data-nav="account"><span>♙</span>Account</button></nav>
 
-<div class="modal hidden" id="playerModal"><div class="dialog"><button class="close" data-close="playerModal">×</button><h2 id="playerTitle">Video</h2><video id="mainPlayer" controls playsinline></video><p class="muted" id="playerMeta"></p><p id="playerDescription"></p></div></div>
+<div class="modal hidden" id="playerModal"><div class="dialog"><button class="close" data-close="playerModal">×</button><h2 id="playerTitle">Video</h2><video id="mainPlayer" controls playsinline></video><div class="row" style="margin-top:12px"><button class="btn primary" id="downloadVideoBtn" type="button">⬇ Download free-use video</button></div><p class="muted" id="playerMeta"></p><p id="playerDescription"></p><p class="muted" id="usageRights">Check the video description for its usage terms. Reuse only as permitted by those terms.</p></div></div>
 <div class="modal hidden" id="loginModal"><div class="dialog"><button class="close" data-close="loginModal">×</button><h2>Member sign in</h2><p class="muted">Member accounts require secure server-side authentication.</p><button class="btn primary" data-close="loginModal">Okay</button></div></div>
 <script>
 const CATEGORIES=['All','Entertainment','Comedy','Animals & Pets','Travel','Nature','Education','Technology','Gaming','Sports','Fitness','Food & Cooking','Music','Lifestyle','DIY & Crafts','News & Documentary','Other'];
@@ -141,7 +141,23 @@ let creators=[...new Set(videos.map(v=>v.creator).filter(Boolean))];$('creatorFi
 }
 function initAdSenseSlots(){const units=[...document.querySelectorAll('.adsbygoogle')];for(const unit of units){const client=unit.getAttribute('data-ad-client')||'',slot=unit.getAttribute('data-ad-slot')||'';if(client.startsWith('ca-pub-')&&!client.includes('REPLACE_')&&slot&&!slot.includes('REPLACE_')){try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){console.warn(e)}}}}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function play(v){if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=URL.createObjectURL(v.file);$('mainPlayer').src=currentUrl;$('playerTitle').textContent=v.title;$('playerMeta').textContent=`${v.creator||'Creator'} · ${v.category} · ${v.views||0} views`;$('playerDescription').textContent=v.description||'';v.views=(v.views||0)+1;saveViews(v);openModal('playerModal')}
+let currentVideo=null;function play(v){currentVideo=v;if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=URL.createObjectURL(v.file);$('mainPlayer').src=currentUrl;$('playerTitle').textContent=v.title;$('playerMeta').textContent=`${v.creator||'Creator'} · ${v.category} · ${v.views||0} views`;$('playerDescription').textContent=v.description||'';$('usageRights').textContent=v.usageNotes||'Reuse this video according to the usage terms supplied by the uploader.';v.views=(v.views||0)+1;saveViews(v);openModal('playerModal')}
+
+function downloadCurrentVideo(){
+ if(!currentVideo||!currentVideo.file){alert('Video file is not available for download.');return}
+ const blob=currentVideo.file;
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ const originalName=currentVideo.file.name||'';
+ const safeTitle=(currentVideo.title||'video').replace(/[\\\\/:*?"<>|]+/g,'-').trim();
+ a.href=url;
+ a.download=originalName||`${safeTitle||'video'}.${(blob.type&&blob.type.split('/')[1]||'mp4').replace('quicktime','mov')}`;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+$('downloadVideoBtn').addEventListener('click',downloadCurrentVideo);
 async function saveViews(v){let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(v);tx.oncomplete=()=>load()}
 async function load(){videos=await getAll();render()}
 $('searchInput').oninput=render;['sort','length','creatorFilter'].forEach(id=>$(id).onchange=render);
